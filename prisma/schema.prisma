@@ -1,3 +1,5 @@
+// prisma/schema.prisma
+
 generator client {
   provider = "prisma-client-js"
 }
@@ -15,4 +17,20 @@ model User {
   password  String
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+}
+
+model Course {
+  id            Int      @id @default(autoincrement())
+  title         String
+  description   String
+  instructor    String
+  price         Float
+  image         String?  @default("/placeholder.svg")
+  category      String
+  level         String   @default("Iniciante")
+  rating        Float    @default(0)
+  duration      Int      @default(0)
+  studentsCount Int      @default(0)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
 }
